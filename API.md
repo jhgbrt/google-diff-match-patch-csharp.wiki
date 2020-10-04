@@ -12,12 +12,11 @@ Despite the large number of optimisations used in this function, diff can take a
 
 A diff of two unrelated texts can be filled with coincidental matches. For example, the diff of "mouse" and "sofas" is:
 
- `[(-1, "m"), (1, "s"), (0, "o"), (-1, "u"), (1, "fa"), (0, "s"), (-1, "e")]`. 
+`var diffs = Diff.Compute("mouse", "sofas"); // -> [(-1, "m"), (1, "s"), (0, "o"), (-1, "u"), (1, "fa"), (0, "s"), (-1, "e")]`
 
 While this is the optimum diff, it is difficult for humans to understand. The OptimizeForReadability() extension method on a list of `Diff`s will use semantic cleanup to rewrite the list, expanding it into a more intelligible format. The above example would become: 
 
-`var diffs = Diff.Compute("Hello world", "Goodbye world").OptimizeForReadability()`
-→ `[(-1, "mouse"), (1, "sofas")]`
+`var diffs = Diff.Compute("mouse", "sofas").OptimizeForReadability(); // -> [(-1, "mouse"), (1, "sofas")]`
 
 If a diff is to be human-readable, it should be passed to `OptimizeForReadability()`.
 
