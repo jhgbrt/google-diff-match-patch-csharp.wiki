@@ -55,3 +55,51 @@ Parses a block of text (which was presumably created by the patch_toText functio
 Applies a list of patches to text1. The first element of the return value is the newly patched text. The second element is an array of true/false values indicating which of the patches were successfully applied. [Note that this second element is not too useful since large patches may get broken up internally, resulting in a longer results list than the input with no way to figure out which patch succeeded or failed. A more informative API is in development.]
 
 The previously mentioned Match_Distance and Match_Threshold properties are used to evaluate patch application on text which does not match exactly. In addition, the `diff_match_patch.Patch_DeleteThreshold` property determines how closely the text within a major (~64 character) delete needs to match the expected text. If Patch_DeleteThreshold is closer to 0, then the deleted text must match the expected text more closely. If Patch_DeleteThreshold is closer to 1, then the deleted text may contain anything. In most use cases Patch_DeleteThreshold should just be set to the same value as Match_Threshold.
+
+Each language port of Diff Match Patch uses the [same API](API).  These are the language-specific notes regarding **C#**.
+
+C# can be executed either with Microsoft's Visual Studio, or with [Mono](http://www.mono-project.com/).  This documentation uses Mono.
+
+### Hello World
+
+Here's a minimal example of a diff in C#:
+
+```c#
+using DiffMatchPatch;
+using System;
+using System.Collections.Generic;
+
+public class hello {
+  public static void Main(string[] args) {
+    diff_match_patch dmp = new diff_match_patch();
+    List<Diff> diff = dmp.diff_main("Hello World.", "Goodbye World.");
+    // Result: [(-1, "Hell"), (1, "G"), (0, "o"), (1, "odbye"), (0, " World.")]
+    dmp.diff_cleanupSemantic(diff);
+    // Result: [(-1, "Hello"), (1, "Goodbye"), (0, " World.")]
+    for (int i = 0; i < diff.Count; i++) {
+      Console.WriteLine(diff[i]);
+    }
+  }
+}
+```
+
+Go to the `csharp` directory and save the above program as `hello.cs`.  Then execute two commands:
+```
+mcs hello.cs DiffMatchPatch.cs
+mono hello.exe
+```
+
+### Tests
+
+Unit tests can be performed from the `csharp/tests` directory by executing two commands:
+```
+mcs DiffMatchPatchTest.cs ../DiffMatchPatch.cs
+mono DiffMatchPatchTest.exe
+```
+All tests should pass.
+
+Speed test for diff can be performed from the `csharp/tests` directory by two commands:
+```
+mcs Speedtest.cs ../DiffMatchPatch.cs
+mono Speedtest.exe
+```
