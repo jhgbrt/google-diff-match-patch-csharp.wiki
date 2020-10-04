@@ -17,7 +17,7 @@ Documentation of the original port: [original documentation](https://github.com/
 
 ### Reference
 
-* [API](https://github.com/jhgbrt/google-diff-match-patch-csharp/wiki/API) - Common API across all languages.
+* [API](https://github.com/jhgbrt/google-diff-match-patch-csharp/wiki/API) - API overview & usage documentation
 * [Line or Word Diffs](https://github.com/jhgbrt/google-diff-match-patch-csharp/wiki/Line-or-Word-Diffs) - Less detailed diffs.
 * [Plain Text vs. Structured Content](https://github.com/jhgbrt/google-diff-match-patch-csharp/wiki/Plain-Text-vs.-Structured-Content) - How to deal with data like XML.
 * [Unidiff](https://github.com/jhgbrt/google-diff-match-patch-csharp/wiki/Unidiff) - The patch serialization format.
