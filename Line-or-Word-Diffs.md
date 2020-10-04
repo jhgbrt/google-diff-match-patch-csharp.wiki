@@ -1,6 +1,6 @@
 The difference algorithm in this library operates in character mode. This produces the most detailed diff possible. However, for some applications one may wish to take a coarser approach.
 
-Note that the following applies to all language ports **except** Lua. Lua currently has no capability to handle Unicode. The examples below are in JavaScript, but the procedure is identical in other languages.
+[TODO port this sample]
 
 ### Line Mode
 Computing a line-mode diff is really easy.
